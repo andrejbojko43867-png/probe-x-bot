@@ -69,6 +69,10 @@ async def start(message: Message):
     await DB.clear_state(message.from_user.id)
     await message.answer(WELCOME, reply_markup=menu())
 
+@dp.message(Command("id"))
+async def show_id(message: Message):
+    await message.answer(f"Твой Telegram ID: <code>{message.from_user.id}</code>")
+
 @dp.message(Command("admin"))
 async def admin(message: Message):
     if message.from_user.id not in ADMIN_IDS:
